@@ -10,7 +10,7 @@
     "nodemon": "^3.1.10"
   },
   "scripts": {
-  "start": "node src/index.js",
-  "dev": "nodemon src/index.js"
-}
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  }
 }
