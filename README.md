@@ -3,7 +3,19 @@
 Avaliação das segunda e terceira sprints do Scholarship Compass UOL para formação em Inteligência Artificial para AWS.
 
 ***
+## Autores (SQUAD 5):
 
+**João Matheus Alves Costa**
+
+**Julio Cesar Morais Satyro**
+
+**Italo Dias Dos Santos**
+
+**Caue Marques Martins Santos**
+
+**Tayson Silva**
+
+***
 ## Execução (Código Fonte)
 
 Faça uma API em JavaScript/NodeJS implementada em Docker na AWS para extrair informações relevantes de um site com conteúdo em formato RSS. Esta aplicação deve salvar os dados em arquivo JSON dentro de um bucket S3, e permitir a consulta do conteúdo salvo através de uma página html.
