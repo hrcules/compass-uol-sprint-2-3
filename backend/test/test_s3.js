@@ -1,23 +1,14 @@
-const { salvarJSONnoS3 } = require('../src/services/s3_service');
-require('dotenv').config();
+const { fetchRss } = require('../src/services/rss_service');
+const { uploadToS3 } = require('../src/services/s3_service');
 
-// 👉 implemente ou importe essa função
-function testarRss() {
-  return new Date().toISOString().replace(/[:.]/g, '-').split('Z')[0] + '.json';
+async function testarUpload() {
+  try {
+    const noticias = await fetchRss();
+    const url = await uploadToS3(noticias);
+    console.log('Arquivo disponível em:', url);
+  } catch (err) {
+    console.error('Erro ao testar S3:', err);
+  }
 }
 
-(async () => {
-  try {
-    const dadosNoticia = [
-      { titulo: 'Notícia 1', link: 'https://exemplo.com/1.link' },
-      { titulo: 'Notícia 2', link: 'https://exemplo.com/2.link' }
-    ];
-
-    const nomeArquivo = testarRss();          // agora existe
-    await salvarJSONnoS3(dadosNoticia, nomeArquivo);
-
-    console.log(`✅ Arquivo '${nomeArquivo}' enviado ao S3 com sucesso!`);
-  } catch (err) {
-    console.error('❌ Erro ao enviar JSON para o S3:', err.message);
-  }
-})();
+testarUpload();
