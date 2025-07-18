@@ -41,6 +41,10 @@ header {
 .logo {
     font-size: 24px;
     font-weight: 400;
+    background-color: #da0808;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 4px;
 }
 
 .logo strong {
@@ -51,7 +55,7 @@ header {
     display: block;
     width: 25px;
     height: 3px;
-    background-color: #333;
+    background-color: #da0808;
     margin-bottom: 5px;
 }
 
@@ -122,7 +126,7 @@ main {
 .featured-text a {
     display: inline-block;
     padding: 8px 16px;
-    background-color: #333;
+    background-color: #da0808;
     color: #fff;
     text-decoration: none;
     border-radius: 4px;
@@ -187,7 +191,7 @@ main {
 .news-card a {
     display: inline-block;
     padding: 8px 16px;
-    background-color: #333;
+    background-color: #da0808;
     color: #fff;
     text-decoration: none;
     border-radius: 4px;
