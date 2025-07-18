@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const caminhoNoticias = path.join(__dirname, '../../noticias.json');
+const caminhoNoticias = path.join(__dirname, '../../data/noticias.json');
 
 const getNoticias = (req, res) => {
     try {
