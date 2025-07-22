@@ -101,8 +101,11 @@ document.addEventListener('DOMContentLoaded', () => {
             card.className = 'news-card';
 
             const img = document.createElement('img');
-            img.src = await getPlaceholderImage(noticia.resumo, 300, 200);
+            // Pega a imagem para o card e também para salvar na notícia
+            const imageUrl = await getPlaceholderImage(noticia.resumo, 300, 200);
+            img.src = imageUrl;
             img.alt = noticia.titulo;
+            noticia.imagem = imageUrl; // guarda a imagem na notícia para a página detalhe
 
             const content = document.createElement('div');
             content.className = 'card-content';
@@ -120,10 +123,14 @@ document.addEventListener('DOMContentLoaded', () => {
             meta.innerHTML = `<span>${dataFormatada}</span>`;
 
             const link = document.createElement('a');
-            link.href = noticia.link;
+            link.href = 'public/pages/newspage.html'; // direciona para a página de notícia completa
             link.textContent = 'Leia mais';
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
+            link.style.cursor = 'pointer';
+            link.addEventListener('click', (event) => {
+                event.preventDefault(); // evita o comportamento padrão do link
+                localStorage.setItem('noticiaSelecionada', JSON.stringify(noticia));
+                window.location.href = 'news-page.html';
+            });
 
             content.appendChild(title);
             content.appendChild(meta);
