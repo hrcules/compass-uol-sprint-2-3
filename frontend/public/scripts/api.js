@@ -19,14 +19,40 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
-    // --- Função para Extrair Palavra-Chave do Resumo ---
     function getKeyword(resumo) {
-        const stopWords = ['a', 'o', 'as', 'os', 'de', 'do', 'da', 'das', 'em', 'no', 'na', 'nos', 'nas', 'para', 'com', 'e', 'é'];
-        const words = resumo.toLowerCase().split(' ').filter(word => word.length > 3 && !stopWords.includes(word));
-        return words[0] || 'notícia';
+        const stopWords = new Set([
+            'a', 'o', 'as', 'os', 'de', 'do', 'da', 'das', 'em', 'no', 'na', 'nos', 'nas', 'para', 'com', 'e', 'é', 'são',
+            'foi', 'foram', 'ser', 'ter', 'um', 'uma', 'uns', 'umas', 'que', 'se', 'mas', 'por', 'pelo', 'pela', 'pelos',
+            'pelas', 'seu', 'sua', 'seus', 'suas', 'este', 'esta', 'isto', 'esse', 'essa', 'isso', 'aquele', 'aquela',
+            'à', 'ao', 'aos', 'com', 'como', 'quando', 'onde', 'quem', 'qual', 'mais', 'muito', 'está', 'estão', 'era'
+        ]);
+
+        const palavras = resumo
+            .toLowerCase()
+            .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "")
+            .trim()
+            .split(/\s+/);
+
+        const frequencia = {};
+        for (const palavra of palavras) {
+            if (palavra.length > 3 && !stopWords.has(palavra)) {
+                frequencia[palavra] = (frequencia[palavra] || 0) + 1;
+            }
+        }
+
+        let palavraChave = 'noticia'; 
+        let maxFrequencia = 0;
+
+        for (const palavra in frequencia) {
+            if (frequencia[palavra] > maxFrequencia) {
+                maxFrequencia = frequencia[palavra];
+                palavraChave = palavra;
+            }
+        }
+
+        return palavraChave;
     }
 
-    // --- Função para Gerar Imagem com Unsplash API ou Fallback ---
     async function getPlaceholderImage(resumo, width = 800, height = 500) {
         const keyword = getKeyword(resumo).replace(/[^a-zA-Z0-9]/g, '');
         try {
