@@ -1,7 +1,13 @@
-const app = require('./app');
-
+const express = require('express');
+const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
+app.get('/', (req, res) => {
+    res.send('Servidor está rodando!');
+});
+
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
+
+module.exports = app;
