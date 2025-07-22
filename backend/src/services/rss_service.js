@@ -76,4 +76,4 @@ const iniciarMonitoramentoRSS = () => {
     setInterval(buscarEAtualizarNoticias, 200000); 
 };
 
-module.exports = { iniciarMonitoramentoRSS, adicionarCliente, removerCliente };
+module.exports = { iniciarMonitoramentoRSS, adicionarCliente, removerCliente, buscarEAtualizarNoticias };

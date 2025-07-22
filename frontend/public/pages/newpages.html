@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Notícia completa</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">Compasso <strong>News</strong></div>
+        <div class="menu-hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </header>
+      <main class="noticia-detalhe">
+        <h1 id="titulo"></h1>
+        <img
+          id="imagem"
+          alt="Imagem da notícia"
+          style="
+            height: 400px;
+            width: 600px;
+            
+            display: block;
+            margin: 0 auto;
+          "
+        />
+        <p id="resumo" class="featured-text" style="margin-top: 20px"></p>
+        <a href="index.html">← Voltar</a>
+      </main>
+    </div>
+
+    <script>
+      const noticia = JSON.parse(localStorage.getItem("noticiaSelecionada"));
+      if (noticia) {
+        document.getElementById("titulo").textContent = noticia.titulo;
+        document.getElementById("imagem").src = noticia.imagem;
+        document.getElementById("resumo").textContent = noticia.resumo;
+      } else {
+        document.body.innerHTML = "<p>Notícia não encontrada.</p>";
+      }
+    </script>
+  </body>
+</html>
