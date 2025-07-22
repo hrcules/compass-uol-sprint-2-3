@@ -6,7 +6,7 @@ const parser = new Parser();
 const caminhoNoticias = path.join(__dirname, '../../data/noticias.json');
 const URL_RSS = 'https://g1.globo.com/rss/g1/';
 
-const MAX_NOTICIAS = 10;
+const MAX_NOTICIAS = 12;
 
 let clientes = [];
 
@@ -76,4 +76,4 @@ const iniciarMonitoramentoRSS = () => {
     setInterval(buscarEAtualizarNoticias, 200000); 
 };
 
-module.exports = { iniciarMonitoramentoRSS, adicionarCliente, removerCliente };
+module.exports = { iniciarMonitoramentoRSS, adicionarCliente, removerCliente, buscarEAtualizarNoticias };
