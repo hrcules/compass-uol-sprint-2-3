@@ -8,14 +8,19 @@
   <body>
     <div class="container">
       <header>
-        <div class="logo">Compasso <strong>News</strong></div>
+        <div>
+          <a href="/sprints-2-3-junho/frontend/index.html"  class="logo">
+            Compasso <strong>News</strong>
+          </a>
+        </div>
+
         <div class="menu-hamburger">
           <span></span>
           <span></span>
           <span></span>
         </div>
       </header>
-      <main class="noticia-detalhe">
+      <main class="featured-text">
         <h1 id="titulo"></h1>
         <img
           id="imagem"
@@ -23,22 +28,39 @@
           style="
             height: 400px;
             width: 600px;
-            
+
             display: block;
             margin: 0 auto;
           "
         />
         <p id="resumo" class="featured-text" style="margin-top: 20px"></p>
-        <a href="index.html">← Voltar</a>
+        <div style="text-align: center">
+          <a
+            id="link-g1"
+            href="#"
+            target="_blank"
+            style="margin-top: 30px; display: inline-block"
+            >Continuar lendo</a
+          >
+        </div>
       </main>
     </div>
 
     <script>
       const noticia = JSON.parse(localStorage.getItem("noticiaSelecionada"));
+
       if (noticia) {
         document.getElementById("titulo").textContent = noticia.titulo;
         document.getElementById("imagem").src = noticia.imagem;
         document.getElementById("resumo").textContent = noticia.resumo;
+
+        const linkG1 = document.getElementById("link-g1");
+        if (noticia.link && noticia.link.startsWith("http")) {
+          linkG1.href = noticia.link;
+          linkG1.style.display = "inline-block";
+        } else {
+          linkG1.style.display = "none";
+        }
       } else {
         document.body.innerHTML = "<p>Notícia não encontrada.</p>";
       }
