@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const newsGrid = document.querySelector('.news-grid');
     const featuredArticle = document.querySelector('.featured-article');
 
-    // --- Dados de Exemplo (Fallback) ---
     const mockNoticias = [
         {
             titulo: "Tecnologia Avança em 2025",
@@ -40,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        let palavraChave = 'noticia'; 
+        let palavraChave = 'noticia';
         let maxFrequencia = 0;
 
         for (const palavra in frequencia) {
@@ -68,19 +67,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Função para Limitar o Tamanho do Resumo ---
     function truncateSummary(text, maxLength = 150) {
         if (text.length <= maxLength) return text;
         return text.substring(0, maxLength).trim() + '...';
     }
 
-    // --- Função para Extrair a Primeira Frase do Resumo ---
     function getFirstSentence(text) {
         const match = text.match(/[^.,]+[.,]/);
         return match ? match[0].trim() : text.split(' ')[0] || 'Sem subtítulo';
     }
 
-    // --- Função para Renderizar o Artigo em Destaque ---
     async function renderFeaturedArticle(noticia) {
         if (!featuredArticle) return;
 
@@ -88,11 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const featuredImage = featuredArticle.querySelector('.featured-image');
         const featuredText = featuredArticle.querySelector('.featured-text');
 
-        // Atualiza a imagem de fundo com palavra-chave do resumo
         const imageUrl = await getPlaceholderImage(noticia.resumo, 800, 500);
         featuredImage.style.backgroundImage = `url(${imageUrl})`;
 
-        // Atualiza o título e metadados no overlay
         imageOverlay.querySelector('h3').textContent = noticia.titulo;
         const dataFormatada = new Date(noticia.data).toLocaleTimeString('pt-BR', {
             hour: '2-digit',
@@ -100,20 +94,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         imageOverlay.querySelector('.meta').innerHTML = `<span>${dataFormatada}</span> <span>💬 10</span>`;
 
-        // Define o subtítulo (usa a primeira frase do resumo se não houver subtítulo)
         const subtitulo = noticia.subtitulo || getFirstSentence(noticia.resumo);
         featuredText.querySelector('h4').textContent = subtitulo;
-
-        // Limita o tamanho do resumo
         featuredText.querySelector('p').textContent = truncateSummary(noticia.resumo);
-        featuredText.querySelector('a').href = noticia.link;
+
+        const link = featuredText.querySelector('a');
+        link.href = './public/pages/newpages.html';
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            noticia.imagem = imageUrl;
+            localStorage.setItem('noticiaSelecionada', JSON.stringify(noticia));
+            window.location.href = './public/pages/newpages.html';
+        });
     }
 
-    // --- Função para Renderizar os Cards de Notícias ---
     async function renderNews(noticias) {
         if (!newsGrid) return;
-
-        // Limpa os cards existentes
         newsGrid.innerHTML = '';
 
         if (!Array.isArray(noticias) || noticias.length === 0) {
@@ -121,17 +117,15 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Renderiza os cards, excluindo a primeira notícia (usada no destaque)
         for (const noticia of noticias.slice(1)) {
             const card = document.createElement('article');
             card.className = 'news-card';
 
             const img = document.createElement('img');
-            // Pega a imagem para o card e também para salvar na notícia
             const imageUrl = await getPlaceholderImage(noticia.resumo, 300, 200);
             img.src = imageUrl;
             img.alt = noticia.titulo;
-            noticia.imagem = imageUrl; // guarda a imagem na notícia para a página detalhe
+            noticia.imagem = imageUrl;
 
             const content = document.createElement('div');
             content.className = 'card-content';
@@ -149,13 +143,13 @@ document.addEventListener('DOMContentLoaded', () => {
             meta.innerHTML = `<span>${dataFormatada}</span>`;
 
             const link = document.createElement('a');
-            link.href = 'public/pages/newspage.html'; // direciona para a página de notícia completa
+            link.href = './public/pages/newpages.html';
             link.textContent = 'Leia mais';
             link.style.cursor = 'pointer';
             link.addEventListener('click', (event) => {
-                event.preventDefault(); // evita o comportamento padrão do link
+                event.preventDefault();
                 localStorage.setItem('noticiaSelecionada', JSON.stringify(noticia));
-                window.location.href = 'news-page.html';
+                window.location.href = './public/pages/newpages.html';
             });
 
             content.appendChild(title);
@@ -169,7 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Função para Buscar os Dados da API ---
     async function fetchAndRenderNews() {
         if (newsGrid) {
             newsGrid.innerHTML = '<p>Carregando notícias da API...</p>';
@@ -185,12 +178,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await response.json();
             newsGrid.innerHTML = '';
 
-            // Renderiza a primeira notícia como destaque, se existir
             if (data.length > 0) {
                 await renderFeaturedArticle(data[0]);
             }
 
-            // Renderiza as demais notícias na grade
             await renderNews(data);
         } catch (error) {
             console.error('Erro ao buscar notícias da API:', error);
@@ -211,12 +202,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 newsGrid.appendChild(errorMessage);
             }
 
-            // Renderiza a primeira notícia de exemplo como destaque
             if (mockNoticias.length > 0) {
                 await renderFeaturedArticle(mockNoticias[0]);
             }
 
-            // Renderiza as demais notícias de exemplo
             await renderNews(mockNoticias);
         }
     }
