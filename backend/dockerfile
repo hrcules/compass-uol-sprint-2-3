@@ -1,19 +1,20 @@
-# Usa a imagem oficial do Node.js como base
-FROM node:20
-# Cria e define o diretório de trabalho dentro do container
+# Use a imagem oficial do Node.js com Alpine (mais leve)
+FROM node:20-alpine
+
+# Cria e define o diretório de trabalho
 WORKDIR /usr/src/app
 
-# Copia os arquivos de dependência
+# Copia os arquivos de dependência primeiro (para aproveitar cache de camadas)
 COPY package*.json ./
 
-# Instala as dependências
-RUN npm install
+# Instala as dependências de produção (remove devDependencies)
+RUN npm install --only=production
 
 # Copia o restante da aplicação
 COPY . .
 
-# Expõe a porta que o app vai usar
+# Expõe a porta da aplicação
 EXPOSE 3000
 
-# Comando para iniciar o servidor
-CMD ["npm", "start"]
+# Define o comando de inicialização
+CMD ["node", "src/app.js"]
