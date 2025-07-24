@@ -2,8 +2,10 @@ version: '3.8'
 
 services:
   app:
-    build: .
-    container_name: compass-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: compass-app-v2
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -11,7 +13,8 @@ services:
       - NODE_ENV=production
       - PORT=3000
     volumes:
-      - .:/usr/src/app:cached
+      - ./backend:/usr/src/app
+      - /usr/src/app/node_modules
     networks:
       - compass-network
 
