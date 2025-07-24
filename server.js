@@ -23,6 +23,18 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/latest-date", async (req, res) => {
+  const feed = await getFeedFromS3();
+  const items = feed.items || [];
+  const mostRecentDate = items
+    .map(item => new Date(item.pubDate))
+    .reduce((latest, current) => current > latest ? current : latest);
+
+  res.json({
+    mostRecentDate: mostRecentDate.toISOString(),
+  });
+});
+
 app.get("/update-rss", async (req, res) => {
   await parseAndSaveToS3();
   res.send("Feed atualizado e enviado para o S3.");
