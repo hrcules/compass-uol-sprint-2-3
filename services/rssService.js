@@ -1,7 +1,9 @@
 const RSSParser = require("rss-parser");
 const { htmlToText } = require("html-to-text");
+const { uploadFeedToS3 } = require("./s3Service");
 const fs = require("fs");
-const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+
+const urlRSS = "https://res.stj.jus.br/hrestp-c-portalp/RSS.xml";
 
 const formatFeedData = (feed) => {
   return {
@@ -19,6 +21,7 @@ const formatFeedData = (feed) => {
         .replace(/\\[rn]|[\r\n\t]+/g, " ")
         .replace(/\s{2,}/g, " ")
         .trim();
+
       return {
         title: item.title,
         pubDate: item.pubDate,
@@ -28,4 +31,18 @@ const formatFeedData = (feed) => {
   };
 };
 
-module.exports = { formatFeedData };
+const parseAndSaveToS3 = async () => {
+  const parser = new RSSParser();
+  const feed = await parser.parseURL(urlRSS);
+
+  const data = formatFeedData(feed);
+  const jsonString = JSON.stringify(data, null, 2);
+
+  fs.writeFileSync("feed.json", jsonString, "utf8");
+  console.log("✅ Arquivo feed.json extraído.");
+
+  const response = await uploadFeedToS3(jsonString);
+  console.log("✅ Upload para o S3 feito com sucesso:", response);
+};
+
+module.exports = { parseAndSaveToS3 };
