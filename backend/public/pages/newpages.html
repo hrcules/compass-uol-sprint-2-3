@@ -9,26 +9,20 @@
     
     <title>Notícia completa | Compasso News</title>
     
-    <!-- Preconnect para otimização -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
-    <!-- Estilos -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css" />
     
-    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>📰</text></svg>">
   </head>
   
   <body>
-    <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
     
-    <!-- Container principal -->
     <div class="container" role="main">
       
-      <!-- Cabeçalho da página -->
       <header class="site-header" role="banner">
         <div class="header-content">
           <h1 class="logo">
@@ -37,7 +31,6 @@
             </a>
           </h1>
           
-          <!-- Menu hamburger -->
           <button class="menu-hamburger" aria-label="Menu de navegação" aria-expanded="false" type="button">
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
@@ -46,11 +39,9 @@
         </div>
       </header>
       
-      <!-- Conteúdo principal da notícia -->
       <main class="main-content" role="main">
         <article class="news-detail-article" role="article">
           
-          <!-- Cabeçalho do artigo -->
           <header class="article-header">
             <div class="breadcrumb" role="navigation" aria-label="Navegação estrutural">
               <a href="../../index.html" class="breadcrumb-link">
@@ -59,7 +50,6 @@
             </div>
           </header>
           
-          <!-- Container da imagem principal -->
           <figure class="news-image-container" role="img">
             <img
               id="imagem"
@@ -72,14 +62,12 @@
             </figcaption>
           </figure>
           
-          <!-- Título principal da notícia -->
           <header class="news-header">
             <h1 id="titulo" class="news-title">
               Carregando título da notícia...
             </h1>
           </header>
           
-          <!-- Conteúdo do artigo -->
           <section class="news-content" aria-labelledby="titulo">
             <div id="resumo" class="news-summary" aria-live="polite">
               <div class="loading-content">
@@ -88,7 +76,6 @@
             </div>
           </section>
           
-          <!-- Ações do artigo -->
           <footer class="article-actions">
             <div class="action-buttons">
               <a href="../../index.html" class="btn btn-secondary btn-back" aria-label="Voltar para a lista de notícias">
@@ -114,7 +101,6 @@
         </article>
       </main>
       
-      <!-- Rodapé da página -->
       <footer class="site-footer" role="contentinfo">
         <div class="footer-content">
           <p>&copy; 2025 Compasso News. Todos os direitos reservados.</p>
@@ -123,10 +109,8 @@
       
     </div>
 
-    <!-- Scripts da aplicação -->
     <script type="module" src="../js/pages/detail.js"></script>
     
-    <!-- Fallback para navegadores sem suporte a módulos -->
     <script nomodule>
       alert('Seu navegador não suporta módulos ES6. Por favor, atualize para uma versão mais recente.');
     </script>

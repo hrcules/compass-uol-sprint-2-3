@@ -10,13 +10,21 @@ const { iniciarMonitoramentoRSS, adicionarCliente, removerCliente, buscarEAtuali
 app.use(cors());
 app.use(express.json());
 
-app.use('/frontend', express.static(path.join(__dirname, '../../frontend')));
-
 app.use('/', noticiaRoutes);
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '../../frontend/src/pages/dashboard.html'));
+    res.sendFile(path.join(__dirname, '../public/pages/dashboard.html'));
 });
+
+app.get('/dashboard', (req, res) => {
+    res.sendFile(path.join(__dirname, '../public/pages/dashboard.html'));
+});
+
+app.get('/index.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../public/index.html'));
+});
+
+app.use(express.static(path.join(__dirname, '../public')));
 
 app.post('/buscar-noticias', async (req, res) => {
     try {

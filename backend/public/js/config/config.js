@@ -28,7 +28,7 @@ export const CONFIG = {
     },
 
     PAGES: {
-        DETAIL_PAGE: './src/pages/newpages.html',
-        HOME_PAGE: '../../index.html'
+        DETAIL_PAGE: './pages/newpages.html',
+        HOME_PAGE: '../index.html'
     }
 };
