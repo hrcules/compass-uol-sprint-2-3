@@ -31,18 +31,3 @@ const formatFeedData = (feed) => {
   };
 };
 
-const parseAndSaveToS3 = async () => {
-  const parser = new RSSParser();
-  const feed = await parser.parseURL(urlRSS);
-
-  const data = formatFeedData(feed);
-  const jsonString = JSON.stringify(data, null, 2);
-
-  fs.writeFileSync("feed.json", jsonString, "utf8");
-  console.log("✅ Arquivo feed.json extraído.");
-
-  const response = await uploadFeedToS3(jsonString);
-  console.log("✅ Upload para o S3 feito com sucesso:", response);
-};
-
-module.exports = { parseAndSaveToS3 };
