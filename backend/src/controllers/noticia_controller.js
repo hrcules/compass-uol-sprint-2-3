@@ -3,7 +3,7 @@ const path = require('path');
 
 const caminhoNoticias = path.join(__dirname, '../../data/noticias.json');
 
-const getNoticias = (req, res) => {
+const getNoticias = (res) => {
     try {
         const dados = fs.readFileSync(caminhoNoticias, 'utf-8');
         const noticias = JSON.parse(dados);
