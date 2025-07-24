@@ -40,6 +40,22 @@ app.get("/update-rss", async (req, res) => {
   res.send("Feed atualizado e enviado para o S3.");
 });
 
+app.get("/edital-texts", async (req, res) => {
+  const feed = await getFeedFromS3();
+  const items = feed.items || [];
+  const textosComEdital = items
+    .filter(item =>
+      item.contentText &&
+      item.contentText.toLowerCase().includes("edital")
+    )
+    .map(item => item.contentText);
+
+  res.json({
+    count: textosComEdital.length,
+    textos: textosComEdital,
+  });
+});
+
 app.listen(PORT, () => {
   console.log(` Servidor rodando na porta ${PORT}`);
 });
