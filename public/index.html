@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API no Beanstalk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Projeto Sprint 2/3</h1>
+        <p>SQUAD 2</p>
+
+        <div class="status">
+            <h3>Última Atualização do Feed</h3>
+            <p id="feed-date">Clique no botão abaixo para verificar</p>
+        </div>
+
+        <div class="buttons">
+            <button class="btn" onclick="getLatestFeedDate()">🕒 Verificar Última Atualização</button>
+            <button class="btn" onclick="getExtractFeed()">Extrair Conteúdo RSS</button>
+            <button class="btn" onclick="downloadEditalContents()">📄 Baixar conteúdos com "edital"</button>
+            <button class="btn" onclick="window.location.reload()">🔄 Recarregar</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
