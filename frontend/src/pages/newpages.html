@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Leia a notícia completa no portal Compasso News">
+    <meta name="keywords" content="notícia, detalhes, compasso news, informação">
+    <meta name="author" content="Compasso UOL">
+    
+    <title>Notícia completa | Compasso News</title>
+    
+    <!-- Preconnect para otimização -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Estilos -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>📰</text></svg>">
+  </head>
+  
+  <body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Container principal -->
+    <div class="container" role="main">
+      
+      <!-- Cabeçalho da página -->
+      <header class="site-header" role="banner">
+        <div class="header-content">
+          <h1 class="logo">
+            <a href="../../index.html" aria-label="Voltar para a página inicial do Compasso News">
+              Compasso <strong>News</strong>
+            </a>
+          </h1>
+          
+          <!-- Menu hamburger -->
+          <button class="menu-hamburger" aria-label="Menu de navegação" aria-expanded="false" type="button">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </header>
+      
+      <!-- Conteúdo principal da notícia -->
+      <main class="main-content" role="main">
+        <article class="news-detail-article" role="article">
+          
+          <!-- Cabeçalho do artigo -->
+          <header class="article-header">
+            <div class="breadcrumb" role="navigation" aria-label="Navegação estrutural">
+              <a href="../../index.html" class="breadcrumb-link">
+                <span aria-hidden="true">←</span> Notícias
+              </a>
+            </div>
+          </header>
+          
+          <!-- Container da imagem principal -->
+          <figure class="news-image-container" role="img">
+            <img
+              id="imagem"
+              alt=""
+              class="news-main-image"
+              loading="lazy"
+            />
+            <figcaption class="sr-only" id="image-caption">
+              Imagem relacionada à notícia
+            </figcaption>
+          </figure>
+          
+          <!-- Título principal da notícia -->
+          <header class="news-header">
+            <h1 id="titulo" class="news-title">
+              Carregando título da notícia...
+            </h1>
+          </header>
+          
+          <!-- Conteúdo do artigo -->
+          <section class="news-content" aria-labelledby="titulo">
+            <div id="resumo" class="news-summary" aria-live="polite">
+              <div class="loading-content">
+                <p>Carregando conteúdo da notícia...</p>
+              </div>
+            </div>
+          </section>
+          
+          <!-- Ações do artigo -->
+          <footer class="article-actions">
+            <div class="action-buttons">
+              <a href="../../index.html" class="btn btn-secondary btn-back" aria-label="Voltar para a lista de notícias">
+                <span aria-hidden="true">←</span>
+                <span>Voltar às notícias</span>
+              </a>
+              
+              <a
+                id="link-g1"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-external"
+                aria-label="Continuar lendo esta notícia no site original (abre em nova aba)"
+                style="display: none;"
+              >
+                <span>Continuar lendo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </footer>
+          
+        </article>
+      </main>
+      
+      <!-- Rodapé da página -->
+      <footer class="site-footer" role="contentinfo">
+        <div class="footer-content">
+          <p>&copy; 2025 Compasso News. Todos os direitos reservados.</p>
+        </div>
+      </footer>
+      
+    </div>
+
+    <!-- Scripts da aplicação -->
+    <script type="module" src="../js/pages/detail.js"></script>
+    
+    <!-- Fallback para navegadores sem suporte a módulos -->
+    <script nomodule>
+      alert('Seu navegador não suporta módulos ES6. Por favor, atualize para uma versão mais recente.');
+    </script>
+  </body>
+</html>

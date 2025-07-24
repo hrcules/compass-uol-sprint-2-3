@@ -3,46 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News | Portal</title>
-    <link rel="stylesheet" href="./public/styles/style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap">
+    <meta name="description" content="Portal de notícias Compasso News - Fique por dentro das últimas notícias e acontecimentos">
+    <meta name="keywords" content="notícias, portal, news, compasso, informação, atualidades">
+    <meta name="author" content="Compasso UOL">
+    
+    <title>Compasso News | Portal de Notícias</title>
+    
+    <!-- Preconnect para otimização de performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.unsplash.com">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;600;700&display=swap">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>📰</text></svg>">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="logo">Compasso <strong>News</strong></div>
-            <div class="menu-hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Container principal da aplicação -->
+    <div class="container" role="main">
+        
+        <!-- Cabeçalho da página -->
+        <header class="site-header" role="banner">
+            <div class="header-content">
+                <h1 class="logo" aria-label="Compasso News - Portal de Notícias">
+                    Compasso <strong>News</strong>
+                </h1>
+                
+                <!-- Menu hamburger para mobile -->
+                <button class="menu-hamburger" aria-label="Menu de navegação" aria-expanded="false" type="button">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
             </div>
         </header>
 
-        <main>
-            <section class="featured-article">
-                <div class="featured-image">
-                    <div class="image-overlay">
-                        <h3>Massa tortor nibh nulla condimentum imperdiet scelerisque...</h3>
-                        <div class="meta">
-                            <span>3 horas atrás</span>
+        <!-- Conteúdo principal -->
+        <main class="main-content" role="main">
+            
+            <!-- Seção de notícia em destaque -->
+            <section class="featured-section" aria-labelledby="featured-title">
+                <h2 id="featured-title" class="sr-only">Notícia em Destaque</h2>
+                
+                <article class="featured-article" role="article">
+                    <!-- Container da imagem de destaque -->
+                    <div class="featured-image" role="img" aria-label="Imagem da notícia em destaque">
+                        <div class="image-overlay">
+                            <h3 class="featured-headline" id="featured-headline">
+                                Carregando notícia em destaque...
+                            </h3>
+                            <div class="featured-meta" aria-label="Informações da publicação">
+                                <time datetime="" class="publish-time">
+                                    <span>Carregando...</span>
+                                </time>
+                                <span class="comments-count" aria-label="Número de comentários">💬 --</span>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="featured-text">
-                    <h4>Nisi, sagittis elipsum sit rhoncus. Nunc id vestibulum quam ornare adipiscim.</h4>
-                    <p>Pellentesque sed turpis uсте gravida pharetra, sil aee vivamus pharetrn. Vellt, dui, egestas nisi, elementum mattis mauris, magais, Massa tortor nibh nulla condimentum imperdiet scelerisque...</p>
-                    <a href="#">Leia Mais</a>
-                </div>
+                    <!-- Conteúdo textual da notícia em destaque -->
+                    <div class="featured-content">
+                        <header class="article-header">
+                            <h4 class="featured-subtitle" id="featured-subtitle">
+                                Carregando subtítulo...
+                            </h4>
+                        </header>
+                        
+                        <div class="article-summary">
+                            <p class="featured-summary" id="featured-summary">
+                                Carregando resumo da notícia...
+                            </p>
+                        </div>
+                        
+                        <footer class="article-actions">
+                            <a href="#" class="read-more-btn" aria-describedby="featured-headline">
+                                <span>Leia Mais</span>
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </footer>
+                    </div>
+                </article>
             </section>
 
-            <section>
-                <h2>Últimas Notícias</h2>
-                <div class="news-grid">
+            <!-- Seção de últimas notícias -->
+            <section class="news-section" aria-labelledby="latest-news-title">
+                <header class="section-header">
+                    <h2 id="latest-news-title" class="section-title">Últimas Notícias</h2>
+                </header>
+                
+                <!-- Grid de notícias -->
+                <div class="news-grid" role="feed" aria-label="Lista de últimas notícias" aria-busy="true">
+                    <!-- Placeholder de carregamento -->
+                    <div class="loading-placeholder" aria-live="polite">
+                        <p>Carregando notícias...</p>
+                    </div>
                 </div>
             </section>
+            
         </main>
+        
+        <footer class="site-footer" role="contentinfo">
+            <div class="footer-content">
+                <p>&copy; 2025 Compasso News. Todos os direitos reservados.</p>
+            </div>
+      </footer>
+        
     </div>
-    <script src="./public/scripts/api.js"></script>
+
+    <!-- Scripts da aplicação -->
+    <script type="module" src="./src/js/app.js"></script>
+    
+    <!-- Script para tratamento de erro de módulos não suportados -->
+    <script nomodule>
+        alert('Seu navegador não suporta módulos ES6. Por favor, atualize para uma versão mais recente.');
+    </script>
 </body>
 </html>

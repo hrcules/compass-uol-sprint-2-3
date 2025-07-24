@@ -6,7 +6,7 @@ const parser = new Parser();
 const caminhoNoticias = path.join(__dirname, '../../data/noticias.json');
 const URL_RSS = 'https://g1.globo.com/rss/g1/';
 
-const MAX_NOTICIAS = 12;
+const MAX_NOTICIAS = 20;
 
 let clientes = [];
 
