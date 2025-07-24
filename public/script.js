@@ -16,7 +16,7 @@ async function downloadEditalContents() {
     const response = await fetch('/edital-texts');
 
     if (!response.ok) {
-        throw new Error(Erro HTTP ${response.status});
+        throw new Error(`Erro HTTP ${response.status}`);
     }
 
     const data = await response.json();
@@ -27,7 +27,7 @@ async function downloadEditalContents() {
     }
 
     const textoFinal = data.textos
-        .map((t, i) => 🔹 Conteúdo ${i + 1}:\n${t}\n)
+        .map((t, i) => `🔹 Conteúdo ${i + 1}:\n${t}\n`)
         .join('\n---\n\n');
 
     const blob = new Blob([textoFinal], { type: 'text/plain;charset=utf-8' });
