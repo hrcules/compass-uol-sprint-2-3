@@ -3,38 +3,27 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
-const s3 = new AWS.S3({
-  accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-  secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-  region: process.env.AWS_REGION,
-});
+const s3 = new AWS.S3();
 
-async function uploadToS3(data, filename = 'rss-g1.json') {
-  const filePath = path.join(__dirname, '..', '..', 'temp', filename);
+const caminhoArquivo = path.join(__dirname, '../../data/noticias.json');
 
-  if (!fs.existsSync(path.dirname(filePath))) {
-    fs.mkdirSync(path.dirname(filePath));
-  }
+const enviarParaS3 = () => {
+    const dados = fs.readFileSync(caminhoArquivo);
 
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+    const params = {
+        Bucket: process.env.AWS_BUCKET_NAME,
+        Key: 'noticias.json',
+        Body: dados,
+        ContentType: 'application/json'
+    };
 
-  const fileContent = fs.readFileSync(filePath);
+    s3.upload(params, (err, data) => {
+        if (err) {
+            console.error('Erro ao enviar para o S3:', err);
+        } else {
+            console.log('Arquivo enviado para o S3 com sucesso:', data.Location);
+        }
+    });
+};
 
-  const params = {
-    Bucket: process.env.S3_BUCKET_NAME,
-    Key: filename,
-    Body: fileContent,
-    ContentType: 'application/json',
-  };
-
-  try {
-    const result = await s3.upload(params).promise();
-    console.log('Upload feito com sucesso:', result.Location);
-    return result.Location;
-  } catch (error) {
-    console.error('Erro ao enviar para o S3:', error);
-    throw error;
-  }
-}
-
-module.exports = { uploadToS3 };
+module.exports = { enviarParaS3 };
