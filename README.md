@@ -2,14 +2,13 @@
 
 ## 📑 Sumário
 
-1. [Introdução](#introdução)a
-2. [URL para acesso à página](#URL-para-acesso-à-página)
-3. [Desenvolvimento do Projeto](#desenvolvimento-do-projeto)
-4. [Dificuldades Conhecidas](#dificuldades-conhecidas)
-5. [Como Utilizar o Sistema](#como-utilizar-o-sistema)
-6. [Autores](#autores)
-7. [Estrutura de Pastas](#estrutura-de-pastas)
-
+1. [Introdução](#-introdução)
+2. [URL para Acesso à Página](#-url-para-acesso-à-página)
+3. [Desenvolvimento do Projeto](#-desenvolvimento-do-projeto)
+4. [Dificuldades Conhecidas](#-dificuldades-conhecidas)
+5. [Como Utilizar o Sistema](#-como-utilizar-o-sistema)
+6. [Autores](#-autores)
+7. [Estrutura de Pastas](#-estrutura-de-pastas)
 ---
 
 ## 🚀 Introdução
@@ -25,10 +24,9 @@ Este projeto é uma API Node.js que integra serviços da AWS para leitura, tradu
 O objetivo da avaliação foi desenvolver uma aplicação funcional que demonstra conhecimentos em AWS, Node.js, Docker e manipulação de APIs externas, com foco em integração, deploy e automação de processos.
 
 ---
+## 🌐 URL para Acesso à Página
 
-## 🌐 URL para acesso à página
-
-> http://13.218.250.211
+> [http://13.218.250.211](http://13.218.250.211)
 
 ---
 
