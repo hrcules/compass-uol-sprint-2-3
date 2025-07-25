@@ -1,46 +1,93 @@
 async function getExtractFeed() {
-    const response = await fetch('/update-rss');
-    const resultText = await response.text();
-    alert('Conteúdo extraído com sucesso!');
+  const response = await fetch('/update-rss');
+  const resultText = await response.text();
+  alert('Conteúdo extraído com sucesso!');
 }
 
 async function getLatestFeedDate() {
-    const response = await fetch('/latest-date');
-    const data = await response.json();
-    document.getElementById('feed-date').innerHTML = `
-        <strong>Data mais recente:</strong> ${new Date(data.mostRecentDate).toLocaleString()}
-    `;
+  const response = await fetch('/latest-date');
+  const data = await response.json();
+  document.getElementById('feed-date').innerHTML = `
+    <strong>Data mais recente:</strong> ${new Date(data.mostRecentDate).toLocaleString()}
+  `;
 }
 
 async function downloadEditalContents() {
-    const response = await fetch('/edital-texts');
+  const response = await fetch('/edital-texts');
 
-    if (!response.ok) {
-        throw new Error(`Erro HTTP ${response.status}`);
-    }
+  if (!response.ok) {
+    throw new Error(`Erro HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  if (!Array.isArray(data.textos) || data.textos.length === 0) {
+    alert('Nenhum conteúdo com "edital" foi encontrado.');
+    return;
+  }
+
+  const textoFinal = data.textos
+    .map((t, i) => `🔹 Conteúdo ${i + 1}:\n${t}\n`)
+    .join('\n---\n\n');
+
+  const blob = new Blob([textoFinal], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'conteudos_edital.txt';
+  document.body.appendChild(link);
+  link.click();
+
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+
+  alert('Arquivo gerado com sucesso!');
+}
+
+async function searchByTerm() {
+  const termo = document.getElementById("termoBusca").value.trim();
+  const resultadosContainer = document.getElementById("resultadosBusca");
+  const blocoResultados = document.getElementById("bloco-resultados");
+
+  resultadosContainer.innerHTML = "";
+  blocoResultados.style.display = "none"; 
+
+  if (!termo) {
+    alert("Digite um termo para buscar.");
+    return;
+  }
+
+  try {
+    const response = await fetch(`/search?termo=${encodeURIComponent(termo)}`);
+    if (!response.ok) throw new Error("Erro ao buscar");
 
     const data = await response.json();
 
-    if (!Array.isArray(data.textos) || data.textos.length === 0) {
-        alert('Nenhum conteúdo com "edital" foi encontrado.');
-        return;
+    if (data.count === 0) {
+      resultadosContainer.innerHTML = '<p><strong>Nenhum resultado encontrado.</strong></p>';
+      blocoResultados.style.display = "block"; 
+      return;
     }
 
-    const textoFinal = data.textos
-        .map((t, i) => `🔹 Conteúdo ${i + 1}:\n${t}\n`)
-        .join('\n---\n\n');
+    const lista = data.resultados
+      .map(
+        (item) => `
+          <div class="resultado-item">
+            <h4>${item.title}</h4>
+            <small><em>${new Date(item.pubDate).toLocaleString("pt-BR")}</em></small>
+            <p>${item.contentText}</p>
+            <hr>
+          </div>
+        `
+      )
+      .join("");
 
-    const blob = new Blob([textoFinal], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'conteudos_edital.txt';
-    document.body.appendChild(link);
-    link.click();
-
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    alert('Arquivo gerado com sucesso!');
+    resultadosContainer.innerHTML = `<h4>Resultados encontrados: ${data.count}</h4>${lista}`;
+    blocoResultados.style.display = "flex"; 
+  } catch (erro) {
+    console.error("Erro ao buscar por termo:", erro);
+    resultadosContainer.innerHTML = '<p><strong>Erro ao buscar os dados.</strong></p>';
+    blocoResultados.style.display = "block";
+  }
 }
