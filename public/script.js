@@ -47,11 +47,11 @@ async function downloadEditalContents() {
 
 async function searchByTerm() {
   const termo = document.getElementById("termoBusca").value.trim();
-  const resultadosContainer = document.getElementById("resultadosBusca");
-  const blocoResultados = document.getElementById("bloco-resultados");
+  const resultsContainer = document.getElementById("resultadosBusca");
+  const resultsBlock = document.getElementById("bloco-resultados");
 
-  resultadosContainer.innerHTML = "";
-  blocoResultados.style.display = "none"; 
+  resultsContainer.innerHTML = "";
+  resultsBlock.style.display = "none";
 
   if (!termo) {
     alert("Digite um termo para buscar.");
@@ -65,12 +65,12 @@ async function searchByTerm() {
     const data = await response.json();
 
     if (data.count === 0) {
-      resultadosContainer.innerHTML = '<p><strong>Nenhum resultado encontrado.</strong></p>';
-      blocoResultados.style.display = "block"; 
+      resultsContainer.innerHTML = '<p><strong>Nenhum resultado encontrado.</strong></p>';
+      resultsBlock.style.display = "block"; // mostra mesmo sem resultados
       return;
     }
 
-    const lista = data.resultados
+    const list = data.resultados
       .map(
         (item) => `
           <div class="resultado-item">
@@ -83,11 +83,12 @@ async function searchByTerm() {
       )
       .join("");
 
-    resultadosContainer.innerHTML = `<h4>Resultados encontrados: ${data.count}</h4>${lista}`;
-    blocoResultados.style.display = "flex"; 
-  } catch (erro) {
-    console.error("Erro ao buscar por termo:", erro);
-    resultadosContainer.innerHTML = '<p><strong>Erro ao buscar os dados.</strong></p>';
-    blocoResultados.style.display = "block";
+    resultsContainer.innerHTML = `<h4>Resultados encontrados: ${data.count}</h4>${list}`;
+    resultsBlock.style.display = "flex"; // mostra o container externo
+  } catch (error) {
+    console.error("Erro ao buscar por termo:", error);
+    resultsContainer.innerHTML = '<p><strong>Erro ao buscar os dados.</strong></p>';
+    resultsBlock.style.display = "block";
   }
 }
+
