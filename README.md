@@ -3,7 +3,7 @@
 ## 📑 Sumário
 
 1. [Introdução](#introdução)a
-2. [Link da Aplicação](#link-da-aplicação)
+2. [URL para acesso à página](#URL-para-acesso-à-página)
 3. [Desenvolvimento do Projeto](#desenvolvimento-do-projeto)
 4. [Dificuldades Conhecidas](#dificuldades-conhecidas)
 5. [Como Utilizar o Sistema](#como-utilizar-o-sistema)
@@ -26,7 +26,7 @@ O objetivo da avaliação foi desenvolver uma aplicação funcional que demonstr
 
 ---
 
-## 🌐 Link da Aplicação
+## 🌐 URL para acesso à página
 
 > http://13.218.250.211
 
