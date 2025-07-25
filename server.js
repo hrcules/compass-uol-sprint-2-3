@@ -56,6 +56,31 @@ app.get("/edital-texts", async (req, res) => {
   });
 });
 
+app.get("/search", async (req, res) => {
+  const termo = req.query.termo?.toLowerCase();
+  if (!termo) {
+    return res.status(400).json({ error: "Termo de busca é obrigatório." });
+  }
+
+  try {
+    const feed = await getFeedFromS3();
+    const items = feed.items || [];
+
+    const resultados = items.filter(item =>
+      item.contentText?.toLowerCase().includes(termo) ||
+      item.title?.toLowerCase().includes(termo)
+    );
+
+    res.json({
+      count: resultados.length,
+      resultados,
+    });
+  } catch (error) {
+    console.error("Erro ao consultar por termo:", error);
+    res.status(500).json({ error: "Erro interno no servidor." });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(` Servidor rodando na porta ${PORT}`);
 });
