@@ -7,7 +7,7 @@ async function fetchFeed() {
   articlesDiv.innerHTML = '';               // Limpo os artigos anteriores
 
   try {
-    const response = await fetch('/fetch'); // Faço requisição GET para o backend
+    const response = await fetch('http://localhost:3000/fetch'); // Faço requisição GET para o backend
     if (!response.ok) throw new Error('Falha ao carregar feed'); // Trato erro se resposta não for OK
 
     const data = await response.json(); // Converto resposta em JSON
@@ -46,7 +46,9 @@ async function fetchFeed() {
 }
 
 // Quando clico no botão, disparo a função fetchFeed
-refreshBtn.addEventListener('click', fetchFeed);
-
+refreshBtn.addEventListener('click', (e) => {
+  e.preventDefault(); 
+  fetchFeed();
+});
 // Assim que a página carrega, já busco o feed automaticamente
 fetchFeed();
