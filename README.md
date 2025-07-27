@@ -9,6 +9,26 @@ Este projeto consiste em uma API em Node.js executada em ambiente Docker na AWS,
 
 ---
 
+## ⚙️ Como Utilizar
+
+🔗 **Link do Projeto:** [http://appsquad2compass-env.us-east-1.elasticbeanstalk.com/](http://appsquad2compass-env.us-east-1.elasticbeanstalk.com/)
+
+📰 **Feed RSS Utilizado:** [https://res.stj.jus.br/hrestp-c-portalp/RSS.xml](https://res.stj.jus.br/hrestp-c-portalp/RSS.xml)
+
+Siga os passos abaixo para utilizar a aplicação:
+
+1. **Clique no botão "Extrair Conteúdo RSS"**  
+   Extrai e salva o feed RSS no Amazon S3.
+
+2. **Clique em "Verificar Última Atualização"**  
+   Informa a data da última atualização do feed RSS.
+
+3. **Clique em "Baixar conteúdos com 'edital'"**  
+   Filtra as notícias que contêm a palavra "edital" e gera um arquivo `.txt`.
+
+4. **Utilize a caixa de pesquisa**  
+   Permite buscar qualquer termo desejado nas notícias extraídas.
+
 ## ⚙️ Tecnologias Utilizadas
 
 ### 🔧 Backend
@@ -49,10 +69,12 @@ Este projeto consiste em uma API em Node.js executada em ambiente Docker na AWS,
 ---
 
 ### ☁️ Cloud (Integração)  
-![Amazon S3](https://img.shields.io/badge/Amazon_S3-569A31?logo=amazon-aws&logoColor=white&style=flat)
+![Amazon S3](https://img.shields.io/badge/Amazon_S3-569A31?logo=amazon-aws&logoColor=white&style=flat)  
+![Elastic Beanstalk](https://img.shields.io/badge/Elastic_Beanstalk-527FFF?logo=amazon-aws&logoColor=white&style=flat)
 
-- Amazon S3 para armazenamento do arquivo JSON extraído do feed RSS.
----
+- Amazon S3 para armazenamento do arquivo JSON extraído do feed RSS.  
+- Elastic Beanstalk para deploy e escalabilidade automática da aplicação Node.js.
+
 
 ## 📁 Estrutura de Pastas
 ```bash
@@ -76,19 +98,23 @@ Este projeto consiste em uma API em Node.js executada em ambiente Docker na AWS,
 
 ---
 
-## ✅ Funcionalidades
+## ⚠️ Dificuldades Encontradas
 
-- Consome feed RSS público de um site escolhido pelo squad.
-- Salva o conteúdo extraído em arquivo `.json` no bucket S3.
-- Fornece uma rota HTTP que exibe os dados armazenados.
-- Página HTML simples acessível publicamente com os dados.
-- Permite busca por palavras-chave dentro do conteúdo.
+### 🔐 Utilização de Credenciais vs IAM Roles
+Inicialmente, foi tentado utilizar as credenciais de acesso diretamente para consumir os serviços da AWS.  
+No entanto, devido à **rotação automática das credenciais** no ambiente, essa abordagem se mostrou inviável e gerava falhas recorrentes.  
+A solução mais eficaz foi utilizar **IAM Roles**, que além de mais seguras, permitiram um controle de permissões mais granular e automatizado, simplificando o acesso aos serviços como o Amazon S3 e o Elastic Beanstalk.
 
----
+### 🗂️ Organização de Pastas e Arquivos
+Durante o desenvolvimento, houve desafios na definição de uma estrutura de pastas que favorecesse a separação entre código estático (HTML/CSS/JS), lógica de API e funções auxiliares.
+
+### 🔄 Lógica para Utilização dos Fetchs
+Foi necessário implementar chamadas assíncronas (`fetch`) para comunicação entre o front-end e as rotas da API backend.  
+Cada função exigiu cuidados como testes e ajustes para garantir o comportamento esperado da aplicação, especialmente considerando as respostas assíncronas e a interação com serviços externos.
 
 ## 👥 Autores
 
 - [@André Vasconcelos](https://github.com/AndreVasconcel)
-- [@Darysthon Guimarâes](https://github.com/Darysthon)
+- [@Darysthon Guimarães](https://github.com/Darysthon)
 - [@Larissa Carvalho](https://github.com/larissacarvalho04)
 - [@Maria Sabina](https://github.com/msassas)
