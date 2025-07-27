@@ -1,4 +1,3 @@
-require("dotenv").config({ path: "./backend/.env" }); //Protege arquivos sensíveis, como as chaves AWS
 const axios = require("axios"); // Faz requisição HTTP para pegar o RSS
 const { XMLParser } = require("fast-xml-parser"); // Converte XML em JSON
 const fs = require("fs"); // Biblioteca para salvar arquivos

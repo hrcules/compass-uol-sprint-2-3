@@ -2,11 +2,11 @@
   "name": "projeto-sprint2_3",
   "version": "1.0.0",
   "description": "API que coleta RSS da UOL e envia para o S3",
-  "main": "script.js",
+  "main": "app.js",
   "scripts": {
-    "start": "node backend/app.js",
-    "coletar": "node backend/coletarRSS.js",
-    "dev": "nodemon backend/app.js",
+    "start": "node app.js",
+    "coletar": "node services/coletarRSS.js",
+    "dev": "nodemon app.js",
     "docker:build": "docker build -t uol-rss-api .",
     "docker:run": "docker run -p 3000:3000 uol-rss-api"
   },
@@ -22,12 +22,11 @@
   },
   "homepage": "https://github.com/Compass-pb-aws-2025-JUNHO/sprints-2-3-junho#readme",
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.850.0",
     "aws-sdk": "^2.1692.0",
     "axios": "^1.11.0",
     "cors": "^2.8.5",
     "dotenv": "^17.2.0",
-    "express": "^4.18.2",
+    "express": "^5.1.0",
     "fast-xml-parser": "^5.2.5",
     "rss-parser": "^3.13.0"
   },

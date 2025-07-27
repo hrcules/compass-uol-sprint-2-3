@@ -5,8 +5,11 @@ const { buscaRSS } = require('./services/coletarRSS.js');
 const { envio_S3 } = require('./services/envioS3.js');
 
 const app = express();
+
 app.use(cors());
-const port = 3000;
+app.use(express.json());
+
+const PORT = process.env.PORT || 3000;
 
 
 // Rota principal
@@ -15,15 +18,12 @@ app.get('/fetch', async (req, res) => {
     //  Busca os dados
     const noticias = await buscaRSS();
 
-    // Salva no S3 
-    const envio = await envio_S3(noticias);
-    
-    if (!envio){
-      console.warn('Envio ao S3 mal sucedido')
+
+    if (!noticias || noticias.length === 0) {
+      return res.status(404).json({ error: "Nenhuma notícia encontrada" });
     }
 
-    // Responde ao frontend primeiro
-    return res.json({
+    const respostaFormatada = {
       title: "Feed RSS do UOL (Live)",
       description: "Dados buscados em tempo real",
       link: "https://www.uol.com.br",
@@ -32,14 +32,24 @@ app.get('/fetch', async (req, res) => {
         link: item.link,
         summary: item.resumo,
         pubDate: item.data
-      }))
-    });
+      })),
+      timestamp: new Date().toISOString()
+    };
+
+    // Salva no S3 
+    envio_S3(respostaFormatada)
+      .then(() => console.log('Dados salvos no S3 com sucesso'))
+      .catch(err => console.error('Erro ao salvar no S3:', err));
+    
+
+    // Responde ao frontend primeiro
+    return res.json({respostaFormatada});
     
   } catch (error) {
     res.status(500).json({ error: "Falha ao buscar feed" });
   }
 });
 
-app.listen(port, () => {
-  console.log(`API rodando em http://localhost:${port}/fetch`);
+app.listen(PORT, () => {
+  console.log(`API rodando em http://localhost:${PORT}/fetch`);
 });
