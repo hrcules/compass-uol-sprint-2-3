@@ -1,76 +1,72 @@
-# Projeto 2 (Sprint 2 e 3)
+# 📡 Projeto Feed RSS — Sprint 2 e 3 | Compass UOL
 
-Avaliação das segunda e terceira sprints do Scholarship Compass UOL para formação em Inteligência Artificial para AWS.
+API desenvolvida em Node.js, containerizada com Docker e integrada à AWS para buscar dados de um feed RSS(UOL), salvar em JSON no Amazon S3 e exibir via página web.
 
-***
-## Autores (SQUAD 5):
-
+---
+## 👥 Autores (Squad 5)
 **João Matheus Alves Costa**
 
 **Julio Cesar Morais Satyro**
 
-**Italo Dias Dos Santos**
+**Ítalo Dias Dos Santos**
 
-**Caue Marques Martins Santos**
+**Cauê Marques Martins Santos**
 
 **Tayson Silva**
 
-***
-## Execução (Código Fonte)
+## 🛠️ Tecnologias Utilizadas
 
-Faça uma API em JavaScript/NodeJS implementada em Docker na AWS para extrair informações relevantes de um site com conteúdo em formato RSS. Esta aplicação deve salvar os dados em arquivo JSON dentro de um bucket S3, e permitir a consulta do conteúdo salvo através de uma página html.
+- Node.js
+- Express
+- Docker
+- AWS S3 (armazenamento do JSON)
+- AWS EC2 (execução na nuvem)
+- dotenv (variáveis de ambiente)
+- axios (requisições HTTP)
+- fast-xml-parser (converter de RSS/XML)
+- HTML/CSS/JS (frontend)
+- Git e GitHub (controle de versão)
 
-**Especificações**:
+---
 
-1. Escolher um site de conteúdo público com RSS (como notícias, blogs, etc. e **deve ser diferente dos demais squads**);
-2. Desenvolver uma API para extrair parte o conteúdo RSS do site;
-3. Salvar o conteúdo extraído em arquivo JSON dentro de um bucket S3;
-4. Subir esta API utilizando Docker;
-5. Criar uma página html para fazer consultas à API construída em NodeJS (pode ser bem simples, o layout não será avaliado);
-6. Exemplo de RSS com NodeJS:
-    * [Create an RSS Reader in Node](https://sabe.io/tutorials/rss-reader-node)
+## 🧠 Objetivo do Projeto
 
-## Docker
+Criar uma API funcional que:
 
-Execução em Docker, dentro da AWS Cloud.
+1. Consuma dados de um feed RSS;
+2. Converta para JSON formatado;
+3. Armazene em um bucket S3 na aws;
+4. Exiba as informações em uma página estática HTML;
+5. Esteja containerizada com Docker para execução local ou via EC2.
 
-* Subir o projeto NodeJS em Docker na cloud AWS.
-* O grupo pode ficar livre quanto à estratégia adotada para executar o Docker na AWS.
-* Exemplos de como executar:
-  * [Deploy Node js Application on AWS EC2 Server](https://youtu.be/VHzeoDK6L0c?feature=shared)
-  * [Docker na AWS: EC2 ou Elastic Beanstalk? O que é melhor?](https://youtu.be/TJSK9MRPZs4?si=FCm_lDQWIVEUAHlj)
+---
 
-***
+## 🧩 Estrutura de Pastas
 
-## O que será avaliado?
+```text
+/
+|-- frontend/               # Pasta do frontend
+|   `-- img/                # Armazena imagens estáticas
+|       `-- background.jpg  # Imagem de fundo do site
+|   `-- index.html          # Página principal HTML
+|   `-- script.js           # Lógica JavaScript do frontend
+|   `-- style.css           # Estilos CSS da aplicação
+|
+|-- services/               # Backend
+|   `-- awsConfig.js        # Configurações do AWS SDK
+|   `-- coletarRSS.js       # Lógica para buscar e parsear feeds RSS
+|   `-- envioS3.js          # Upload de arquivos para o S3
+|
+|-- .dockerignore           # Arquivos que o Docker deve ignorar no build
+|-- .gitignore              # Arquivos que o Git deve ignorar no versionamento
+|-- Dockerfile              # Instruções para construir a imagem Docker
+|-- README.md               # Documentação do projeto
+|-- app.js                  # Aplicação principal (backend/Express)
+|-- package-lock.json       
+|-- package.json            # Metadados e dependências do projeto Node.js
+```
 
-* Uso do projeto em NodeJS;
-* Solução em Docker;
-* Projeto em produção na cloud AWS;
-* Seguir as atividades na ordem proposta;
-* Subir códigos no git ao longo do desenvolvimento;
-* Organização geral do código fonte:
-  * Estrutura de diretórios;
-  * Estrutura da lógica de negócio;
-  * Divisão de responsabilidades em arquivos/diretórios distintos;
-  * Otimização do código fonte (evitar duplicações de código);
-* Objetividade do README.md;
-* Modelo de organização da equipe para o desenvolvimento do projeto;
-* Página criada com acesso online.
-
-***
-
-## Entrega
-
-* **O trabalho será feito em squad**;
-* Criar uma branch no repositório com o formato squad-número (exemplo: squad-1);
-* Conferir se o site de interesse já não foi escolhido por outro squad;
-* Subir o trabalho na branch do squad com um README.md:
-  * Documentar detalhes sobre como a avaliação foi desenvolvida;
-  * Relatar dificuldades conhecidas;
-  * Descrever como utilizar o sistema;
-  * Fornecer a URL para acesso à página;
-* 🔨 Disponibilizar o código fonte desenvolvido (observar estruturas de diretórios);
-* Colocar o arquivo com a configuração nginx (se utilizado).
-* O prazo e o repositório de entrega estão descritos nas **Informações** iniciais do curso no AIR Learning.
-***
+## 📋 Requisitos para Execução do Projeto
+- Node.js Instalado (Para o teste local)
+- Docker instalado - Serve para montar a imagem e subir para o seu DockerHub
+- Conta AWS - Crie um bucket no S3, e uma instância EC2 para dar o pull da imagem pelo DockerHub e fazer a execução.
