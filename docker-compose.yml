@@ -1,11 +1,14 @@
-version: "3.9"
-services:
-  app:
-    build: .
-    container_name: rss-api
-    ports:
-      - "3000:3000"
-    env_file:
-      - .env
-#   volumes: []
+version: '3'
 
+services:
+  rss-api:
+    image: rudha/rss-node-api:1.2
+    container_name: rss-api-container
+    ports:
+      - "80:3000"
+    environment:
+      PORT: 3000
+      AWS_BUCKET_NAME: projeto-rss-squad-6
+      RSS_FEED_URL: https://www.nasa.gov/feeds/iotd-feed/
+      AWS_REGION: us-east-1
+    restart: always
