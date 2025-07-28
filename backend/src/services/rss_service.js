@@ -1,6 +1,7 @@
 const fs = require('fs/promises');
 const path = require('path');
 const Parser = require('rss-parser');
+const { enviarParaS3 } = require('./s3_service'); // Importar o serviço S3
 
 const parser = new Parser();
 const caminhoNoticias = path.join(__dirname, '../../data/noticias.json');
@@ -60,6 +61,13 @@ const buscarEAtualizarNoticias = async () => {
             
             await fs.writeFile(caminhoNoticias, JSON.stringify(todasNoticias, null, 2));
             console.log(`Arquivo noticias.json atualizado. Total de notícias: ${todasNoticias.length}`);
+            
+            try {
+                await enviarParaS3();
+                console.log('\x1b[32m✅ Notícias enviadas para o S3 com sucesso!\x1b[0m');
+            } catch (s3Error) {
+                console.error('\x1b[31m❌ Erro ao enviar para o S3:\x1b[0m', s3Error);
+            }
             
             enviarNoticiasParaTodos(noticiasParaAdicionar);
         } else {
