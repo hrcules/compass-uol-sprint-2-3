@@ -2,7 +2,7 @@ version: '3'
 
 services:
   rss-api:
-    image: rudha/rss-node-api:1.2
+    image: rudha/rss-node-api:1.1
     container_name: rss-api-container
     ports:
       - "80:3000"
