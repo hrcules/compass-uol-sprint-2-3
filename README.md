@@ -26,7 +26,7 @@ O objetivo da avaliação foi desenvolver uma aplicação funcional que demonstr
 ---
 ## 🌐 URL para Acesso à Página
 
-> [http://13.218.250.211](http://13.218.250.211)
+> [http://ec2-44-222-208-107.compute-1.amazonaws.com/](http://ec2-44-222-208-107.compute-1.amazonaws.com/)
 
 ---
 
