@@ -1,7 +1,7 @@
 const fs = require('fs/promises');
 const path = require('path');
 const Parser = require('rss-parser');
-const { enviarParaS3 } = require('./s3_service'); // Importar o serviço S3
+const { salvarNoS3, carregarDoS3 } = require('./s3_service'); // Importar ambas as funções
 
 const parser = new Parser();
 const caminhoNoticias = path.join(__dirname, '../../data/noticias.json');
@@ -39,11 +39,21 @@ const buscarEAtualizarNoticias = async () => {
         }));
 
         let noticiasAntigas = [];
+        
         try {
-            const dadosAntigos = await fs.readFile(caminhoNoticias, 'utf-8');
-            noticiasAntigas = JSON.parse(dadosAntigos);
-        } catch (error) {
-            console.log('Arquivo de notícias não encontrado. Criando um novo.');
+            console.log('Tentando carregar notícias do S3...');
+            const dadosS3 = await carregarDoS3();
+            noticiasAntigas = JSON.parse(dadosS3);
+            console.log('✅ Notícias carregadas do S3 com sucesso!');
+        } catch (s3Error) {
+            console.log('⚠️  Erro ao carregar do S3, tentando arquivo local...');
+            try {
+                const dadosAntigos = await fs.readFile(caminhoNoticias, 'utf-8');
+                noticiasAntigas = JSON.parse(dadosAntigos);
+                console.log('✅ Notícias carregadas do arquivo local!');
+            } catch (fileError) {
+                console.log('Nenhum arquivo de notícias encontrado. Criando um novo.');
+            }
         }
 
         const noticiasParaAdicionar = novasNoticias.filter(nova =>
@@ -63,10 +73,10 @@ const buscarEAtualizarNoticias = async () => {
             console.log(`Arquivo noticias.json atualizado. Total de notícias: ${todasNoticias.length}`);
             
             try {
-                await enviarParaS3();
-                console.log('\x1b[32m✅ Notícias enviadas para o S3 com sucesso!\x1b[0m');
+                await salvarNoS3();
+                console.log('\x1b[32m✅ Notícias salvas no S3 com sucesso!\x1b[0m');
             } catch (s3Error) {
-                console.error('\x1b[31m❌ Erro ao enviar para o S3:\x1b[0m', s3Error);
+                console.error('\x1b[31m❌ Erro ao salvar no S3:\x1b[0m', s3Error);
             }
             
             enviarNoticiasParaTodos(noticiasParaAdicionar);
