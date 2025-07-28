@@ -3,6 +3,9 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
+const AWS_BUCKET_NAME=noticias-g1-squad4
+const AWS_REGION=us-east-1
+
 const s3 = new AWS.S3();
 
 const caminhoArquivo = path.join(__dirname, '../../data/noticias.json');

@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: compass-app-v2
+    container_name: app
     restart: unless-stopped
     ports:
       - "3000:3000"
