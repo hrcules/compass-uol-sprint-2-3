@@ -1,13 +1,14 @@
 const refreshBtn = document.getElementById('refreshBtn'); // Busco o botão "Atualizar Feed"
 const feedInfoDiv = document.getElementById('feedInfo');  // Busco a div onde mostra o título e descrição do feed
 const articlesDiv = document.getElementById('articles');  // Busco a div onde coloco os artigos
+const API_BASE_URL = window.location.origin;
 
 async function fetchFeed() {
   feedInfoDiv.textContent = 'Carregando...'; // Mostro texto de carregamento
   articlesDiv.innerHTML = '';               // Limpo os artigos anteriores
 
   try {
-    const response = await fetch('http://localhost:3000/fetch'); // Faço requisição GET para o backend
+    const response = await fetch(`${API_BASE_URL}/api/fetch`); // Faço requisição GET para o backend
     if (!response.ok) throw new Error('Falha ao carregar feed'); // Trato erro se resposta não for OK
 
     const data = await response.json(); // Converto resposta em JSON

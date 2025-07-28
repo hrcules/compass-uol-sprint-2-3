@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const { buscaRSS } = require('./services/coletarRSS.js');
 const { envio_S3 } = require('./services/envioS3.js');
@@ -11,9 +12,11 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 3000;
 
+// Puxar os arquivos do front
+app.use(express.static(path.join(__dirname, 'frontend')));
 
 // Rota principal
-app.get('/fetch', async (req, res) => {
+app.get('/api/fetch', async (req, res) => {
   try {
     //  Busca os dados
     const noticias = await buscaRSS();
@@ -43,13 +46,19 @@ app.get('/fetch', async (req, res) => {
     
 
     // Responde ao frontend primeiro
-    return res.json({respostaFormatada});
+    return res.json(respostaFormatada);
     
   } catch (error) {
     res.status(500).json({ error: "Falha ao buscar feed" });
   }
 });
 
+// Rota principal que serve o frontend
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
+});
+
 app.listen(PORT, () => {
+  console.log(`Frontend: http://localhost:${PORT}`);
   console.log(`API rodando em http://localhost:${PORT}/fetch`);
 });
